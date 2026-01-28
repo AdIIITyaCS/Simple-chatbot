@@ -9,7 +9,7 @@ CORS(app)
 
 # --- 1. PASTE YOUR NEW KEY HERE ---
 # (Do not share this key with anyone!)
-client = genai.Client(api_key="your valid api") 
+client = genai.Client(api_key="your valid api")
 
 # --- 2. SWITCH TO STABLE MODEL ---
 chat_session = client.chats.create(
@@ -29,9 +29,11 @@ chat_session = client.chats.create(
     history=[]
 )
 
+
 @app.route('/')
 def home():
     return render_template('index.html')
+
 
 @app.route('/chat', methods=['POST'])
 def chat():
@@ -43,6 +45,7 @@ def chat():
         # Print error to terminal so you can see it
         print(f"Error: {e}")
         return jsonify({"error": "Quota Exceeded or API Error. Check server terminal."}), 500
+
 
 if __name__ == '__main__':
     app.run(port=5000, debug=True)
