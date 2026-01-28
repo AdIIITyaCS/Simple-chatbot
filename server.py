@@ -2,7 +2,7 @@ from flask import Flask, request, jsonify, render_template
 from flask_cors import CORS
 from google import genai
 from google.genai import types
-
+ 
 # Tell Flask where to find files (Current directory)
 app = Flask(__name__, template_folder='.', static_folder='.')
 CORS(app)
